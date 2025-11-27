@@ -1,74 +1,207 @@
 <!DOCTYPE html>
-<html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ShowMeThisIP</title>
-    <!-- Bootstrap core CSS -->
-    <link href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0-beta.2/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-PsH8R72JQ3SOdhVi3uxftmaW6Vc51MKb0q5P2rRUpPvrszuE4W1povHYgTpBfshb" crossorigin="anonymous">
-    <link rel="stylesheet" href="https://assets.showmethisip.com/css/style.css">
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ShowMeThisIP - Your Public IP Address</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#2b8cee",
+              "background-light": "#f6f7f8",
+              "background-dark": "#101922",
+            },
+            fontFamily: {
+              "display": ["Inter", "sans-serif"],
+              "mono": ["ui-monospace", "SFMono-Regular", "Menlo", "Monaco", "Consolas", "Liberation Mono", "Courier New", "monospace"],
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
 </head>
+<body class="font-display bg-background-light dark:bg-background-dark">
+<div class="relative flex h-auto min-h-screen w-full flex-col group/design-root overflow-x-hidden">
+<div class="layout-container flex h-full grow flex-col">
+<div class="px-4 sm:px-8 md:px-20 lg:px-40 flex flex-1 justify-center py-5">
+<div class="layout-content-container flex flex-col w-full max-w-4xl flex-1">
+<header class="flex items-center justify-between whitespace-nowrap border-b border-gray-200 dark:border-b-[#233648] px-4 md:px-10 py-3">
+<div class="flex items-center gap-4 text-gray-800 dark:text-white">
+<div class="size-6 text-primary">
+<svg fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_6_319)">
+<path d="M8.57829 8.57829C5.52816 11.6284 3.451 15.5145 2.60947 19.7452C1.76794 23.9758 2.19984 28.361 3.85056 32.3462C5.50128 36.3314 8.29667 39.7376 11.8832 42.134C15.4698 44.5305 19.6865 45.8096 24 45.8096C28.3135 45.8096 32.5302 44.5305 36.1168 42.134C39.7033 39.7375 42.4987 36.3314 44.1494 32.3462C45.8002 28.361 46.2321 23.9758 45.3905 19.7452C44.549 15.5145 42.4718 11.6284 39.4217 8.57829L24 24L8.57829 8.57829Z" fill="currentColor"></path>
+</g>
+<defs>
+<clipPath id="clip0_6_319">
+<rect fill="white" height="48" width="48"></rect>
+</clipPath>
+</defs>
+</svg>
+</div>
+<h2 class="text-gray-800 dark:text-white text-lg font-bold leading-tight tracking-[-0.015em]">ShowMeThisIP</h2>
+</div>
+</header>
+<main class="flex flex-col gap-8 md:gap-12 mt-8 md:mt-16">
+<section class="flex flex-col items-center text-center px-4">
+<h1 class="text-gray-800 dark:text-white tracking-tight text-3xl sm:text-4xl font-bold leading-tight pb-3">Your Public IP Address</h1>
+<div class="flex flex-wrap justify-center items-center gap-3 p-2 w-full max-w-xl">
+<p class="text-gray-900 dark:text-white text-3xl sm:text-4xl font-black leading-tight tracking-[-0.033em] break-all bg-gray-100 dark:bg-gray-900/40 rounded-lg px-4 py-2" id="ip-address">{{ ip }}</p>
+<button onclick="copyToClipboard('ip-address')" class="flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 w-12 bg-gray-200 dark:bg-[#233648] text-gray-700 dark:text-white text-sm font-bold leading-normal tracking-[0.015em] hover:bg-gray-300 dark:hover:bg-[#2f455c] transition-colors" title="Copy IP">
+<span class="material-symbols-outlined text-2xl">content_copy</span>
+</button>
+</div>
+</section>
+<section class="flex flex-col items-center text-center px-4">
+<h2 class="text-gray-800 dark:text-white text-2xl sm:text-3xl font-bold leading-tight tracking-[-0.015em] pb-3">Hostname</h2>
+<div class="flex flex-wrap justify-center items-center gap-3 p-2 w-full max-w-2xl">
+<p class="text-gray-700 dark:text-gray-300 text-2xl sm:text-3xl font-bold leading-tight break-all bg-gray-100 dark:bg-gray-900/40 rounded-lg px-4 py-2" id="hostname">{{ hostname }}</p>
+<button onclick="copyToClipboard('hostname')" class="flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 w-10 bg-gray-200 dark:bg-[#233648] text-gray-700 dark:text-white text-sm font-medium leading-normal hover:bg-gray-300 dark:hover:bg-[#2f455c] transition-colors" title="Copy Hostname">
+<span class="material-symbols-outlined text-xl">content_copy</span>
+</button>
+</div>
+</section>
+<section class="px-4 mt-4">
+<div class="bg-white dark:bg-gray-900/40 rounded-xl border border-gray-200 dark:border-[#233648] shadow-sm">
+<div class="flex justify-between items-center p-4 sm:p-6 border-b border-gray-200 dark:border-[#233648]">
+<h3 class="text-xl font-bold text-gray-900 dark:text-white">Advanced Details</h3>
+<div class="flex items-center gap-2 rounded-lg bg-gray-100 dark:bg-[#233648] p-1">
+<button id="btn-table" onclick="showView('table')" class="px-3 py-1 rounded-md bg-primary text-white text-sm font-medium transition-colors">Table</button>
+<button id="btn-json" onclick="showView('json')" class="px-3 py-1 rounded-md text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-[#2f455c] text-sm font-medium transition-colors">JSON</button>
+</div>
+</div>
 
-<body>
+<!-- Table View -->
+<div id="view-table" class="p-4 sm:p-6 grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-4">
+<div class="flex justify-between items-center py-2 border-b border-gray-100 dark:border-gray-800">
+<span class="text-sm font-medium text-gray-500 dark:text-gray-400">Country</span>
+<span class="text-sm font-semibold text-gray-800 dark:text-gray-200">{{ country }}</span>
+</div>
+<div class="flex justify-between items-center py-2 border-b border-gray-100 dark:border-gray-800">
+<span class="text-sm font-medium text-gray-500 dark:text-gray-400">City</span>
+<span class="text-sm font-semibold text-gray-800 dark:text-gray-200">{{ city }}</span>
+</div>
+<div class="flex justify-between items-center py-2 border-b border-gray-100 dark:border-gray-800">
+<span class="text-sm font-medium text-gray-500 dark:text-gray-400">Region</span>
+<span class="text-sm font-semibold text-gray-800 dark:text-gray-200">{{ region }}</span>
+</div>
+<div class="flex justify-between items-center py-2 border-b border-gray-100 dark:border-gray-800">
+<span class="text-sm font-medium text-gray-500 dark:text-gray-400">Postal Code</span>
+<span class="text-sm font-semibold text-gray-800 dark:text-gray-200">{{ postalCode }}</span>
+</div>
+<div class="flex justify-between items-center py-2 border-b border-gray-100 dark:border-gray-800">
+<span class="text-sm font-medium text-gray-500 dark:text-gray-400">Latitude</span>
+<span class="text-sm font-semibold text-gray-800 dark:text-gray-200">{{ latitude }}</span>
+</div>
+<div class="flex justify-between items-center py-2 border-b border-gray-100 dark:border-gray-800">
+<span class="text-sm font-medium text-gray-500 dark:text-gray-400">Longitude</span>
+<span class="text-sm font-semibold text-gray-800 dark:text-gray-200">{{ longitude }}</span>
+</div>
+<div class="flex justify-between items-center py-2 border-b border-gray-100 dark:border-gray-800 md:col-span-2">
+<span class="text-sm font-medium text-gray-500 dark:text-gray-400">ISP</span>
+<span class="text-sm font-semibold text-gray-800 dark:text-gray-200">{{ isp }}</span>
+</div>
+<div class="flex justify-between items-center py-2 border-b border-gray-100 dark:border-gray-800 md:col-span-2">
+<span class="text-sm font-medium text-gray-500 dark:text-gray-400">Organization</span>
+<span class="text-sm font-semibold text-gray-800 dark:text-gray-200">{{ organization }}</span>
+</div>
+<div class="flex justify-between items-center py-2 border-b border-gray-100 dark:border-gray-800">
+<span class="text-sm font-medium text-gray-500 dark:text-gray-400">ASN</span>
+<span class="text-sm font-semibold text-gray-800 dark:text-gray-200">{{ asn }}</span>
+</div>
+<div class="flex justify-between items-center py-2 border-b border-gray-100 dark:border-gray-800">
+<span class="text-sm font-medium text-gray-500 dark:text-gray-400">Timezone</span>
+<span class="text-sm font-semibold text-gray-800 dark:text-gray-200">{{ timezone }}</span>
+</div>
+</div>
 
-    <header>
-        <div class="container">
-            <div class="logo py-4">
-                <a href="#">
-                    ShowMeThisIp
-                </a>
-            </div>
-            <div class="row align-items-center">
-                <div class="col-md-5  align-self-center">
-                    <div class="ipaddress mx-auto mx-lg-0">
+<!-- JSON View -->
+<div id="view-json" class="p-4 sm:p-6 hidden">
+<pre class="bg-gray-100 dark:bg-black/20 rounded-lg p-4 text-sm font-mono overflow-x-auto text-gray-800 dark:text-gray-300"><code class="language-json">{
+  <span class="text-primary dark:text-sky-400">"country"</span>: <span class="text-green-600 dark:text-green-400">"{{ country }}"</span>,
+  <span class="text-primary dark:text-sky-400">"city"</span>: <span class="text-green-600 dark:text-green-400">"{{ city }}"</span>,
+  <span class="text-primary dark:text-sky-400">"region"</span>: <span class="text-green-600 dark:text-green-400">"{{ region }}"</span>,
+  <span class="text-primary dark:text-sky-400">"postalCode"</span>: <span class="text-green-600 dark:text-green-400">"{{ postalCode }}"</span>,
+  <span class="text-primary dark:text-sky-400">"location"</span>: {
+    <span class="text-primary dark:text-sky-400">"latitude"</span>: <span class="text-orange-500">{{ latitude }}</span>,
+    <span class="text-primary dark:text-sky-400">"longitude"</span>: <span class="text-orange-500">{{ longitude }}</span>
+  },
+  <span class="text-primary dark:text-sky-400">"isp"</span>: <span class="text-green-600 dark:text-green-400">"{{ isp }}"</span>,
+  <span class="text-primary dark:text-sky-400">"organization"</span>: <span class="text-green-600 dark:text-green-400">"{{ organization }}"</span>,
+  <span class="text-primary dark:text-sky-400">"asn"</span>: <span class="text-green-600 dark:text-green-400">"{{ asn }}"</span>,
+  <span class="text-primary dark:text-sky-400">"timezone"</span>: <span class="text-green-600 dark:text-green-400">"{{ timezone }}"</span>
+}</code></pre>
+</div>
 
-                        <!-- ip address -->
-                        <h1>{{ip}}
-                        </h1>
-                        <h6><img width="32px" src="https://assets.showmethisip.com/img/placeholder.png" alt="placeholder">
-                            <span>
-                                THIS IS YOUR PUBLIC IP
-                            </span>
-                        </h6>
-                        <hr>
-                        <!--/ ip address -->
-                        <!-- host name -->
-                        <h4 class="pt-2">{{hostname}}
-                        </h4>
-                        <h6>
-                            <img width="32px" src="https://assets.showmethisip.com/img/isp.png" alt="isp">
-                            <span>THIS IS YOUR HOSTNAME
-                            </span>
-                        </h6>
-                        <!-- /host name -->
+</div>
+</section>
+</main>
+<footer class="mt-16 mb-8 text-center text-gray-500 dark:text-gray-400 text-sm">
+<p>© 2024 ShowMeThisIP</p>
+<div class="mt-2 space-x-4">
+<a class="hover:text-primary" href="#">Data Source</a>
+<span>·</span>
+<a class="hover:text-primary" href="#">Privacy Notice</a>
+</div>
+</footer>
+</div>
+</div>
+</div>
+</div>
 
-                        <!-- api link -->
-                        <a class="button mt-4" href="https://showmethisip.com/api">API <img width="20px"
-                                src="https://assets.showmethisip.com/img/right-arrow.png" alt="arrow"></a>
-                        <!-- /api link -->
-                    </div>
-                    <!-- github donations -->
-                    <ul class="aditionalsLinks pt-4">
-                        <li>Source: <a href="https://github.com/davidjameshowell/whatismyip">GitHub</a></li>
-                        <li>Donations: <a
-                                href="https://www.blockchain.com/en/btc/address/3C9NqPKkELJu1HyU3X3dPrf41GhPsUh4pq">BTC</a>
-                            <!--| <a
-                                href="https://moneroexplorer.com/search?value=46oVELZ92Qr1b9hF92xUp7aJp628sLY66XPTVmhuxEo8SWPWVZJHHWk5ZNDqTEGa18ceoNns2putcVfqzAAH5Qz1RLypdqn">XMR</a>-->
-                        </li>
-                    </ul>
+<script>
+    function copyToClipboard(elementId) {
+        var copyText = document.getElementById(elementId).innerText;
+        navigator.clipboard.writeText(copyText).then(function() {
+            // Optional: Alert the user that the text has been copied
+            // alert("Copied to clipboard: " + copyText);
+        }, function(err) {
+            console.error('Async: Could not copy text: ', err);
+        });
+    }
 
+    function showView(viewName) {
+        const tableBtn = document.getElementById('btn-table');
+        const jsonBtn = document.getElementById('btn-json');
+        const tableView = document.getElementById('view-table');
+        const jsonView = document.getElementById('view-json');
 
-                    <!-- /github donations -->
-                </div>
-                <div class="col-md-7 headerRght d-none d-md-flex align-items-center pt-5 ">
-                    <img src="https://assets.showmethisip.com/img/world.png" alt="world">
-                </div>
-            </div>
-        </div>
-    </header>
-</body>
-<!-- Bootstrap core JavaScript -->
-<script src="https://code.jquery.com/jquery-3.2.1.min.js"></script>
-<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0-beta.2/js/bootstrap.bundle.min.js" integrity="sha384-3ziFidFTgxJXHMDttyPJKDuTlmxJlwbSkojudK/CkRqKDOmeSbN6KLrGdrBQnT2n" crossorigin="anonymous"></script>
-</html>
+        if (viewName === 'table') {
+            // Show Table
+            tableView.classList.remove('hidden');
+            jsonView.classList.add('hidden');
+
+            // Update buttons
+            tableBtn.classList.add('bg-primary', 'text-white');
+            tableBtn.classList.remove('text-gray-600', 'dark:text-gray-300', 'hover:bg-gray-200', 'dark:hover:bg-[#2f455c]');
+
+            jsonBtn.classList.remove('bg-primary', 'text-white');
+            jsonBtn.classList.add('text-gray-600', 'dark:text-gray-300', 'hover:bg-gray-200', 'dark:hover:bg-[#2f455c]');
+        } else {
+            // Show JSON
+            tableView.classList.add('hidden');
+            jsonView.classList.remove('hidden');
+
+            // Update buttons
+            jsonBtn.classList.add('bg-primary', 'text-white');
+            jsonBtn.classList.remove('text-gray-600', 'dark:text-gray-300', 'hover:bg-gray-200', 'dark:hover:bg-[#2f455c]');
+
+            tableBtn.classList.remove('bg-primary', 'text-white');
+            tableBtn.classList.add('text-gray-600', 'dark:text-gray-300', 'hover:bg-gray-200', 'dark:hover:bg-[#2f455c]');
+        }
+    }
+</script>
+</body></html>
